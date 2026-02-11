@@ -1,0 +1,118 @@
+#################################
+# Python
+#################################
+__pycache__/
+*.py[cod]
+*$py.class
+
+#################################
+# C extensions
+#################################
+*.so
+*.pyd
+*.pdb
+
+#################################
+# Distribution / packaging
+#################################
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+#################################
+# Installer logs
+#################################
+pip-log.txt
+pip-delete-this-directory.txt
+
+#################################
+# Unit test / coverage
+#################################
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+#################################
+# Jupyter
+#################################
+.ipynb_checkpoints
+
+#################################
+# Type checkers / linters
+#################################
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+#################################
+# Environment & secrets files
+#################################
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local.json
+
+#################################
+# Virtual environments
+#################################
+venv/
+.venv/
+env/
+env.bak/
+venv.bak/
+.python-version
+
+#################################
+# Streamlit
+#################################
+.streamlit/secrets.toml
+
+#################################
+# IDE / editor
+#################################
+.vscode/
+.idea/
+*.code-workspace
+
+#################################
+# OS-specific
+#################################
+.DS_Store
+Thumbs.db
+desktop.ini
+
+#################################
+# Claude config
+#################################
+.claude/
+.claude/settings.local.json

@@ -1,0 +1,83 @@
+Vector DB:
+
+from qdrant_client import QdrantClient
+
+qdrant_client = QdrantClient(
+    url="https://1acce98e-f34c-48f8-b9f8-20db01fa2cd6.us-east4-0.gcp.cloud.qdrant.io:6333", 
+    api_key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.MhOZgbz7HQIIarccjvBNfLlyDG6KY-Pj9yxnzfGRXOg",
+)
+
+print(qdrant_client.get_collections())
+
+neo4j
+
+Graph DB:
+NEO4J_URI=neo4j+s://4ed2d9e0.databases.neo4j.io
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=_6E8jefUzbMXqWHTaSx6ePETfJ-PnspPpLX7CZk4kP8
+NEO4J_DATABASE=neo4j
+AURA_INSTANCEID=4ed2d9e0
+AURA_INSTANCENAME=Free instance
+
+python
+
+pip install neo4j
+
+import os
+from neo4j import GraphDatabase
+
+# 1. Configuration - Replace or load from environment
+URI = "neo4j+s://4ed2d9e0.databases.neo4j.io"
+USER = "neo4j"
+PASSWORD = "_6E8jefUzbMXqWHTaSx6ePETfJ-PnspPpLX7CZk4kP8"
+DATABASE = "neo4j"
+
+def run_test_query():
+    # 2. Initialize the Driver
+    with GraphDatabase.driver(URI, auth=(USER, PASSWORD)) as driver:
+        try:
+            # 3. Use execute_query (Best practice for Neo4j 5.x+)
+            records, summary, keys = driver.execute_query(
+                "RETURN 'Connection Successful!' AS message",
+                database_=DATABASE,
+            )
+            
+            # Print the result
+            for record in records:
+                print(f"Server says: {record['message']}")
+                
+        except Exception as e:
+            print(f"Failed to connect: {e}")
+
+if __name__ == "__main__":
+    run_test_query()
+
+
+amazonaws rds
+
+import psycopg2
+import boto3
+
+password = "zDmv5xDvZz6Zw9u"
+
+conn = None
+try:
+    conn = psycopg2.connect(
+        host='database-1.c6xgeoiq6zr4.us-east-1.rds.amazonaws.com',
+        port=5432,
+        database='postgres',
+        user='postgres',
+        password=password,
+        sslmode='verify-full',
+    sslrootcert='/certs/global-bundle.pem'
+    )
+    cur = conn.cursor()
+    cur.execute('SELECT version();')
+    print(cur.fetchone()[0])
+    cur.close()
+except Exception as e:
+    print(f"Database error: {e}")
+    raise
+finally:
+    if conn:
+        conn.close()
