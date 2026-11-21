@@ -116,3 +116,7 @@ desktop.ini
 #################################
 .claude/
 .claude/settings.local.json
+# Local credentials
+*.env
+.env*
+Neo4j-*.txt
